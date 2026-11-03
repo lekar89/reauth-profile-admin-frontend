@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="uk">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#102125" />
+    <meta name="description" content="Додавання тестового профілю з еталонним фото до сервісу перевірки." />
+    <title>Новий профіль · ReAuth</title>
+    <link rel="stylesheet" href="/style.css" />
+    <script type="module" src="/app.js"></script>
+  </head>
+  <body>
+    <div class="shell">
+      <aside class="sidebar">
+        <div class="brand"><span class="brand-mark" aria-hidden="true">R<span class="brand-dot">.</span></span><span class="brand-name">ReAuth<small>Admin workspace</small></span></div>
+        <div class="sidebar-main">
+          <p class="overline muted-light">РОБОЧИЙ ПРОСТІР</p>
+          <div class="sidebar-item" aria-current="page"><span class="sidebar-icon" aria-hidden="true">＋</span> Новий профіль</div>
+        </div>
+        <div class="sidebar-foot">
+          <span class="side-number">01 / 01</span>
+          <p>Додавання користувача<br />та еталонного фото</p>
+          <span class="side-line" aria-hidden="true"></span>
+          <small>Дипломний прототип</small>
+        </div>
+      </aside>
+
+      <main class="main">
+        <header class="topbar"><span>Панель адміністратора <span class="crumb">/ Новий профіль</span></span><div class="topbar-right"><span id="session-role" class="role-label" hidden></span><button id="logout-button" class="text-button" type="button" hidden>Вийти ↗</button></div></header>
+
+        <div class="content">
+          <section id="login-view" class="view login-view" aria-labelledby="login-title">
+            <div class="page-intro"><span class="section-tag"><span class="tag-dot"></span> ЗАХИЩЕНИЙ ДОСТУП</span><h1 id="login-title">Вхід до панелі<span class="period">.</span></h1><p>Увійдіть як адміністратор безпеки, щоб додати користувача та його еталонне фото.</p></div>
+            <div class="card login-card">
+              <div class="card-heading"><span class="step-number">01</span><div><h2>Дані адміністратора</h2><p>Використайте обліковий запис сервісу перевірки.</p></div></div>
+              <form id="login-form">
+                <div class="field"><label for="email">Електронна пошта</label><input id="email" name="email" type="email" placeholder="admin@example.test" autocomplete="username" maxlength="254" required /></div>
+                <div class="field"><label for="password">Пароль</label><input id="password" name="password" type="password" placeholder="Введіть пароль" autocomplete="current-password" required /></div>
+                <div id="login-status" class="status-message" role="alert" hidden></div>
+                <button id="login-submit" class="primary-button" type="submit">Увійти <span aria-hidden="true">→</span></button>
+              </form>
+            </div>
+            <p class="bottom-note">Сеанс зберігається лише в пам’яті цієї вкладки.</p>
+          </section>
+
+          <section id="profile-view" class="view" aria-labelledby="page-title" hidden>
+            <div class="page-intro"><span class="section-tag"><span class="tag-dot"></span> КЕРУВАННЯ ПРОФІЛЯМИ</span><h1 id="page-title">Новий профіль<span class="period">.</span></h1><p>Створіть запис користувача і завантажте фото, з яким сервіс згодом порівнюватиме знімки під час перевірки.</p></div>
+            <div id="form-view">
+              <div class="workflow"><span class="workflow-step active"><b>01</b> Дані користувача</span><span class="workflow-divider" aria-hidden="true"></span><span class="workflow-step active"><b>02</b> Еталонне фото</span></div>
+              <form id="profile-form" novalidate>
+                <div class="card form-card">
+                  <div class="card-heading"><span class="step-number">01</span><div><h2>Дані користувача</h2><p>Основна інформація для прив’язки профілю.</p></div></div>
+                  <div class="field-grid"><div class="field"><label for="display-name">Ім’я користувача <span>*</span></label><input id="display-name" name="display-name" type="text" placeholder="Наприклад, Олена Коваленко" minlength="1" maxlength="120" autocomplete="off" required /></div><div class="field"><label for="external-id">Корпоративний ID <span>*</span></label><input id="external-id" name="external-id" type="text" placeholder="Наприклад, employee-001" minlength="1" maxlength="128" autocomplete="off" spellcheck="false" required /><small>Унікальний ID користувача в організації.</small></div></div>
+                </div>
+                <div class="card form-card photo-card">
+                  <div class="card-heading"><span class="step-number">02</span><div><h2>Еталонне фото</h2><p>Зображення для подальшого порівняння обличчя.</p></div></div>
+                  <div class="photo-layout"><label id="photo-drop" class="photo-drop" for="photo"><input id="photo" name="photo" type="file" accept="image/jpeg,image/png" required /><span id="photo-placeholder" class="photo-placeholder"><span class="upload-icon" aria-hidden="true">↑</span><strong>Оберіть фото</strong><span>Натисніть, щоб завантажити</span></span><img id="photo-preview" alt="Попередній перегляд еталонного фото" hidden /></label><div class="photo-details"><span class="hint-label">ВИМОГИ ДО ФАЙЛУ</span><ul><li>Формат JPEG або PNG</li><li>Не більше 5 МіБ</li><li>Не менше 240 × 240 пікселів</li></ul><span id="photo-filename" class="filename">Фото ще не обрано</span></div></div>
+                  <div class="field consent-field"><label for="consent-ref">Посилання на запис згоди <span>*</span></label><input id="consent-ref" name="consent-ref" type="text" placeholder="Наприклад, consent-2026-001" maxlength="128" autocomplete="off" required /><small>Це поле є обов’язковим у поточному API завантаження фото.</small></div>
+                </div>
+                <div id="status-message" class="status-message" role="alert" hidden></div>
+                <div class="form-actions"><p>Поля, позначені <b>*</b>, обов’язкові.</p><button id="save-button" class="primary-button" type="submit">Створити профіль <span aria-hidden="true">→</span></button></div>
+              </form>
+            </div>
+            <div id="success-view" class="card success-card" hidden><div class="success-icon" aria-hidden="true">✓</div><span class="section-tag">ПРОФІЛЬ ГОТОВИЙ</span><h2>Користувача додано</h2><p>Профіль створено, еталонне фото збережено.</p><dl><div><dt>Ім’я</dt><dd id="success-name"></dd></div><div><dt>Корпоративний ID</dt><dd id="success-id"></dd></div></dl><button id="add-another" class="primary-button" type="button">Додати ще одного <span aria-hidden="true">→</span></button></div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>
