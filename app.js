@@ -197,8 +197,7 @@ profileForm.addEventListener("submit", async (event) => {
   showMessage(statusMessage, "");
   const displayName = $("#display-name").value.trim();
   const externalId = $("#external-id").value.trim();
-  const consentRef = $("#consent-ref").value.trim();
-  if (!displayName || !externalId || !consentRef || !validPhoto) {
+  if (!displayName || !externalId || !validPhoto) {
     showMessage(statusMessage, "Заповніть усі поля та оберіть придатне фото.");
     return;
   }
@@ -214,7 +213,6 @@ profileForm.addEventListener("submit", async (event) => {
     }
     const form = new FormData();
     form.set("photo", validPhoto);
-    form.set("consent_record_ref", consentRef);
     await apiRequest(`/v1/admin/users/${encodeURIComponent(pendingUser.user_id)}/face-reference`, {
       method: "PUT",
       body: form,
